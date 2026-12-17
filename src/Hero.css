@@ -1,0 +1,156 @@
+/* Mobile-first Hero: Simple Countdown + Unified 3D Center Logo + Glowing Register CTA */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 86px 16px 64px;
+  text-align: center;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+
+.hero-ready {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 780px;
+}
+
+/* Simple, clean light-grey countdown with comfortable padding */
+.countdown {
+  display: inline-grid;
+  grid-template-columns: repeat(4, minmax(58px, 1fr));
+  gap: 10px;
+  padding: 14px 18px;
+  margin: 0 auto 28px;
+  border-radius: 14px;
+  background: rgba(203, 213, 225, 0.09);
+  border: 1px solid rgba(203, 213, 225, 0.24);
+}
+
+.countdown-box {
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.countdown-box strong {
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: #e2e8f0;
+}
+
+.countdown-box span {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+/* Unified 3D Center Logo (lining-nums keeps 6 and 0 identical height) */
+.hero-logo-stage {
+  perspective: 900px;
+  margin-bottom: 34px;
+}
+
+.hero-title {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 12.2vw, 5.7rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: 0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--gold);
+  transform-style: preserve-3d;
+  transform: rotateX(8deg);
+  text-shadow:
+    0 1px 0 #b8944a,
+    0 2px 0 #9b7935,
+    0 3px 0 #7e6025,
+    0 4px 0 #624918,
+    0 5px 0 #47330d,
+    0 14px 28px rgba(0, 0, 0, 0.68);
+}
+
+.hero-ready .hero-title {
+  animation: logo-3d-once 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes logo-3d-once {
+  from {
+    opacity: 0;
+    transform: rotateX(22deg) translateY(16px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: rotateX(8deg) translateY(0) scale(1);
+  }
+}
+
+/* Glowing Register Button */
+.hero-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-glow-btn {
+  min-width: 210px;
+  padding: 15px 38px;
+  font-size: 0.98rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 0 24px rgba(224, 194, 126, 0.45), 0 0 48px rgba(224, 194, 126, 0.2);
+  animation: register-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes register-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 22px rgba(224, 194, 126, 0.45), 0 0 44px rgba(224, 194, 126, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(224, 194, 126, 0.78), 0 0 64px rgba(224, 194, 126, 0.34);
+  }
+}
+
+/* Tablet & Desktop */
+@media (min-width: 768px) {
+  .hero {
+    padding: 108px 24px 80px;
+  }
+  .countdown {
+    grid-template-columns: repeat(4, minmax(76px, 1fr));
+    gap: 16px;
+    padding: 16px 26px;
+    margin-bottom: 34px;
+  }
+  .countdown-box strong {
+    font-size: 2rem;
+  }
+  .countdown-box span {
+    font-size: 0.7rem;
+  }
+  .hero-logo-stage {
+    margin-bottom: 40px;
+  }
+}

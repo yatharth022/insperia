@@ -1,0 +1,266 @@
+/* Mobile-first Events + Rotating Orbit Switcher */
+.events-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.events-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(224, 194, 126, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(207, 217, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
+  pointer-events: none;
+}
+
+.orbit-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.orbit-arrow {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(14, 22, 46, 0.72);
+  color: var(--gold);
+  font-size: 1.35rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.orbit-arrow:hover {
+  background: rgba(224, 194, 126, 0.14);
+  border-color: var(--gold);
+}
+
+.orbit-arrow:active {
+  transform: scale(0.94);
+}
+
+.tabs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.tabs button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  background: rgba(14, 22, 46, 0.42);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 4px;
+  font-weight: 600;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.tabs button:hover {
+  color: var(--text);
+}
+
+.orbit-orb {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+
+.orbit-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed rgba(207, 217, 255, 0.34);
+  animation: orbit-rotate 11s linear infinite;
+}
+
+.orbit-ring::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--star-blue);
+  box-shadow: 0 0 8px var(--star-blue);
+}
+
+@keyframes orbit-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tabs i {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #cfd9ff, #3b4a80 52%, #111a36);
+  box-shadow: 0 0 12px rgba(59, 74, 128, 0.4);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+
+.orbit-label {
+  display: block;
+  text-align: center;
+  word-break: break-word;
+}
+
+.tabs [aria-pressed="true"] {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: rgba(20, 30, 58, 0.78);
+}
+
+.tabs [aria-pressed="true"] .orbit-ring {
+  border-color: rgba(224, 194, 126, 0.75);
+  animation-duration: 5.5s;
+}
+
+.tabs [aria-pressed="true"] .orbit-ring::after {
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
+}
+
+.tabs [aria-pressed="true"] i {
+  background: radial-gradient(circle at 30% 30%, #fff3cf, var(--gold) 45%, #6b4f1d);
+  box-shadow: 0 0 18px rgba(224, 194, 126, 0.7);
+  transform: scale(1.16);
+}
+
+.panel {
+  padding: 20px 16px;
+  overflow: hidden;
+}
+
+.fade {
+  animation: show 0.4s ease both;
+}
+
+/* Compact overview (small information) */
+.compact-about {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.compact-about p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+/* Tab 3: About TPC-PCE */
+.tpc-panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.tpc-summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.68;
+}
+
+.stars {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.stars li {
+  position: relative;
+  padding: 10px 0 10px 28px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  animation: show 0.45s calc(var(--i) * 0.12s) both;
+}
+
+.stars li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  color: var(--gold);
+  text-shadow: 0 0 10px var(--gold-glow);
+}
+
+.stars li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 32px;
+  bottom: -6px;
+  border-left: 1px dashed rgba(224, 194, 126, 0.45);
+}
+
+/* Tablet & Desktop */
+@media (min-width: 768px) {
+  .events-grid-bg {
+    background-size: 56px 56px;
+  }
+  .orbit-bar {
+    max-width: 760px;
+    margin: 0 auto 28px;
+    gap: 14px;
+  }
+  .orbit-arrow {
+    width: 42px;
+    height: 42px;
+  }
+  .tabs {
+    gap: 14px;
+  }
+  .tabs button {
+    padding: 12px 10px;
+    font-size: 0.88rem;
+  }
+  .orbit-orb {
+    width: 56px;
+    height: 56px;
+  }
+  .tabs i {
+    width: 34px;
+    height: 34px;
+  }
+  .panel {
+    padding: 28px 32px;
+  }
+  .compact-about p {
+    font-size: 1rem;
+  }
+  .tpc-panel {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 28px;
+  }
+}

@@ -1,0 +1,123 @@
+/* Mobile-first 5-column TPC-PCE Footer */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  margin-top: 20px;
+  padding: 44px 18px 44px;
+  background: rgba(5, 9, 22, 0.94);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 20px;
+}
+
+.footer-brand {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.footer-emblem {
+  width: 44px;
+  height: 44px;
+  color: var(--gold);
+  filter: drop-shadow(0 0 14px rgba(224, 194, 126, 0.32));
+}
+
+.footer-brand h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.footer-col h4 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.footer-col a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.88rem;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  word-break: break-word;
+  transition: color 0.2s ease;
+}
+
+.footer-col a:hover {
+  color: var(--gold);
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.footer-socials .social-btn {
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(207, 217, 255, 0.22);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-socials .social-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.footer-socials .social-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* Tablet */
+@media (min-width: 640px) {
+  .footer-inner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Desktop: exact 5-column layout matching reference */
+@media (min-width: 920px) {
+  .site-footer {
+    padding: 56px 24px 56px;
+  }
+  .footer-inner {
+    grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr 1.2fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .footer-brand {
+    grid-column: auto;
+    align-items: center;
+    text-align: center;
+  }
+}

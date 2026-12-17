@@ -1,0 +1,42 @@
+/* Mobile-first Button-Only Registration Section */
+.register-section {
+  text-align: center;
+}
+
+.register-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.register-only-btn {
+  margin-top: 10px;
+  min-width: 230px;
+  padding: 16px 42px;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 0 26px rgba(224, 194, 126, 0.48), 0 0 54px rgba(224, 194, 126, 0.2);
+  animation: register-btn-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes register-btn-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 22px rgba(224, 194, 126, 0.45), 0 0 46px rgba(224, 194, 126, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(224, 194, 126, 0.78), 0 0 66px rgba(224, 194, 126, 0.35);
+  }
+}
+
+.register-note {
+  margin: 16px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.register-note code {
+  color: var(--gold);
+  font-family: ui-monospace, SFMono-Regular, monospace;
+}

@@ -1,0 +1,111 @@
+/* Mobile-first Slowly Sideways-Floating Testimonials */
+.testimonials-section {
+  overflow: hidden;
+}
+
+.testimonials-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 6px 0;
+  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+}
+
+.testimonials-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: testimonials-float 38s linear infinite;
+}
+
+.testimonials-marquee:hover .testimonials-track,
+.testimonials-marquee:active .testimonials-track {
+  animation-play-state: paused;
+}
+
+@keyframes testimonials-float {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.testimonial-card {
+  flex: 0 0 280px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 18px 18px;
+  transition: border-color 0.25s ease;
+}
+
+.testimonial-card:hover {
+  border-color: var(--gold);
+}
+
+.quote-mark {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  color: rgba(224, 194, 126, 0.55);
+  user-select: none;
+}
+
+.quote-open {
+  margin-bottom: 4px;
+}
+
+.quote-close {
+  align-self: flex-end;
+  margin-top: 4px;
+}
+
+.testimonial-quote {
+  margin: 0;
+  flex: 1;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.testimonial-author {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.testimonial-author strong {
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.testimonial-author span {
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+/* Tablet & Desktop */
+@media (min-width: 768px) {
+  .testimonials-track {
+    gap: 22px;
+    animation-duration: 46s;
+  }
+  .testimonial-card {
+    flex: 0 0 360px;
+    padding: 26px 24px 22px;
+  }
+  .quote-mark {
+    font-size: 2.4rem;
+  }
+  .testimonial-quote {
+    font-size: 0.95rem;
+  }
+}

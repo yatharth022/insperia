@@ -7,17 +7,17 @@ const LINKS = [
   { id: "events", label: "Events" },
   { id: "schedule", label: "Schedule" },
   { id: "testimonials", label: "Testimonials" },
-  { id: "register", label: "Register" }, // styled as a button
+  { id: "register", label: "Register" },
 ];
 
-export default function Navbar() {
-  const [open, setOpen] = useState(false); // phone menu open or closed
-  const [active, setActive] = useState("home"); // clicked link
-  const [hover, setHover] = useState(null); // link under the mouse
-  const [comet, setComet] = useState(0); // comet position on desktop
+export default function Navbar({ ready = true }) {
+  const [open, setOpen] = useState(false); // mobile menu open or closed
+  const [active, setActive] = useState("home");
+  const [hover, setHover] = useState(null);
+  const [comet, setComet] = useState(0);
   const linkRefs = useRef({});
 
-  // Move the comet under the hovered (or active) link
+  // Move the comet under the hovered (or active) link on desktop
   useLayoutEffect(() => {
     const place = () => {
       const el = linkRefs.current[hover || active];
@@ -27,7 +27,28 @@ export default function Navbar() {
     document.fonts.ready.then(place);
     addEventListener("resize", place);
     return () => removeEventListener("resize", place);
-  }, [hover, active]);
+  }, [hover, active, ready]);
+
+  // Scroll spy: highlight the section currently in view
+  useEffect(() => {
+    const sections = LINKS.map((l) => document.getElementById(l.id)).filter(Boolean);
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActive(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-35% 0px -45% 0px", threshold: [0.1, 0.35, 0.6] }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
 
   // Close the phone menu with the Escape key
   useEffect(() => {
@@ -37,10 +58,14 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className={open ? "nav open" : "nav"} aria-label="Main">
+    <nav className={`nav ${open ? "open" : ""} ${ready ? "nav-ready" : ""}`} aria-label="Main">
       <ul className="nav-menu" onMouseLeave={() => setHover(null)}>
         {LINKS.map((link, i) => (
-          <li key={link.id} style={{ "--i": i }} ref={(el) => (linkRefs.current[link.id] = el)}>
+          <li
+            key={link.id}
+            style={{ "--i": i }}
+            ref={(el) => (linkRefs.current[link.id] = el)}
+          >
             <a
               href={`#${link.id}`}
               className={`nav-link ${link.id === "register" ? "nav-register" : ""}`}
@@ -58,14 +83,16 @@ export default function Navbar() {
         <li className="nav-comet" style={{ left: comet }} aria-hidden="true" />
       </ul>
 
-      {/* Planet button: phone only */}
+      {/* 3-dash hamburger menu button at top-right (mobile) */}
       <button
         type="button"
-        className="nav-planet"
+        className="nav-toggle"
         aria-expanded={open}
         aria-label={open ? "Close menu" : "Open menu"}
-        onClick={() => setOpen(!open)}
+        onClick={() => setOpen((prev) => !prev)}
       >
+        <span />
+        <span />
         <span />
       </button>
     </nav>
