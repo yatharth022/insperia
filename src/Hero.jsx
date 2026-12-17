@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { EVENT, EVENT_DATE, REGISTER_URL } from "../data";
+import { ABOUT, EVENT, EVENT_DATE, REGISTER_URL } from "../data";
 import "./Hero.css";
 
 function getTimeLeft(targetIso) {
@@ -19,6 +19,11 @@ function pad(n) {
 
 export default function Hero({ ready = true }) {
   const [time, setTime] = useState(() => getTimeLeft(EVENT_DATE));
+  const [typedCount, setTypedCount] = useState(() =>
+    typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? ABOUT.length
+      : 0
+  );
   const titleText = EVENT.toUpperCase();
 
   useEffect(() => {
@@ -28,12 +33,23 @@ export default function Hero({ ready = true }) {
     return () => clearInterval(id);
   }, []);
 
+  // Typing animation for the 3-4 line home summary once hero is visible
+  useEffect(() => {
+    if (!ready || typedCount >= ABOUT.length) return;
+    const timer = setTimeout(() => {
+      setTypedCount((c) => Math.min(ABOUT.length, c + 2));
+    }, 24);
+    return () => clearTimeout(timer);
+  }, [ready, typedCount]);
+
   const units = [
     { label: "Days", value: pad(time.days) },
     { label: "Hours", value: pad(time.hours) },
     { label: "Mins", value: pad(time.mins) },
     { label: "Secs", value: pad(time.secs) },
   ];
+
+  const typingDone = typedCount >= ABOUT.length;
 
   return (
     <section id="home" className={`hero ${ready ? "hero-ready" : ""}`}>
@@ -52,6 +68,11 @@ export default function Hero({ ready = true }) {
             {titleText}
           </h2>
         </div>
+
+        <p className="hero-typing" aria-label={ABOUT}>
+          <span>{ABOUT.slice(0, typedCount)}</span>
+          {!typingDone && <span className="typing-cursor" aria-hidden="true" />}
+        </p>
 
         <div className="hero-actions">
           {REGISTER_URL ? (

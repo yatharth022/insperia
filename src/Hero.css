@@ -1,4 +1,4 @@
-/* Mobile-first Hero: Simple Countdown + Unified 3D Center Logo + Glowing Register CTA */
+/* Mobile-first Hero: Professional Countdown + Unified 3D Center Logo + Typing Info + Glowing Register CTA */
 .hero {
   position: relative;
   min-height: 100svh;
@@ -6,7 +6,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 86px 16px 64px;
+  padding: 86px 18px 64px;
   text-align: center;
   overflow: hidden;
   opacity: 0;
@@ -26,20 +26,30 @@
   max-width: 780px;
 }
 
-/* Simple, clean light-grey countdown with comfortable padding */
+/* Professional, structured light-grey / slate countdown tiles */
 .countdown {
-  display: inline-grid;
-  grid-template-columns: repeat(4, minmax(58px, 1fr));
-  gap: 10px;
-  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: min(356px, 92vw);
+  padding: 12px;
   margin: 0 auto 28px;
-  border-radius: 14px;
-  background: rgba(203, 213, 225, 0.09);
-  border: 1px solid rgba(203, 213, 225, 0.24);
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(203, 213, 225, 0.2);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .countdown-box {
-  padding: 8px 10px;
+  position: relative;
+  padding: 10px 4px;
+  border-radius: 11px;
+  background: rgba(203, 213, 225, 0.07);
+  border: 1px solid rgba(203, 213, 225, 0.14);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -48,26 +58,26 @@
 
 .countdown-box strong {
   font-family: var(--font-sans);
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: 1.55rem;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   font-variant-numeric: lining-nums tabular-nums;
-  color: #e2e8f0;
+  color: #f1f5f9;
 }
 
 .countdown-box span {
-  font-size: 0.65rem;
-  font-weight: 500;
+  font-size: 0.62rem;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #cbd5e1;
+  color: #94a3b8;
 }
 
 /* Unified 3D Center Logo (lining-nums keeps 6 and 0 identical height) */
 .hero-logo-stage {
   perspective: 900px;
-  margin-bottom: 34px;
+  margin-bottom: 18px;
 }
 
 .hero-title {
@@ -107,6 +117,32 @@
   }
 }
 
+/* 3-4 line typing summary on home page */
+.hero-typing {
+  margin: 0 auto 28px;
+  max-width: 540px;
+  min-height: 4.9em;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: rgba(226, 232, 240, 0.82);
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -2px;
+  background: var(--gold);
+  animation: cursor-blink 0.8s steps(2, start) infinite;
+}
+
+@keyframes cursor-blink {
+  to {
+    opacity: 0;
+  }
+}
+
 /* Glowing Register Button */
 .hero-actions {
   display: flex;
@@ -139,18 +175,26 @@
     padding: 108px 24px 80px;
   }
   .countdown {
-    grid-template-columns: repeat(4, minmax(76px, 1fr));
-    gap: 16px;
-    padding: 16px 26px;
+    width: 430px;
+    gap: 12px;
+    padding: 14px;
     margin-bottom: 34px;
   }
+  .countdown-box {
+    padding: 13px 8px;
+  }
   .countdown-box strong {
-    font-size: 2rem;
+    font-size: 1.95rem;
   }
   .countdown-box span {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
   }
   .hero-logo-stage {
-    margin-bottom: 40px;
+    margin-bottom: 22px;
+  }
+  .hero-typing {
+    font-size: 1rem;
+    min-height: 3.4em;
+    margin-bottom: 34px;
   }
 }
